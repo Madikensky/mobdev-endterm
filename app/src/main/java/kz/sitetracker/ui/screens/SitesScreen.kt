@@ -84,7 +84,7 @@ private fun SitesList(
         Column(Modifier.padding(top = 16.dp)) {
             Text("Browse sites", style = MaterialTheme.typography.headlineMedium)
             Text(
-                "${content.totalSites} sites in the register",
+                "${content.totalSites} ${if (content.totalSites == 1) "site" else "sites"} in the register",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

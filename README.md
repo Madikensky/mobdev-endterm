@@ -82,4 +82,18 @@ Requires JDK 17 and Android Studio (or the Android SDK).
 
 ## Screenshots
 
-Add screenshots of every screen to `docs/screenshots/` (Sites, Site detail, Report issue, Site form, Conditions, Forecast, Dashboard, Profile, Log in, Create account, guest sign-in prompt, offline state) and list them here before submitting.
+| Sites (guest) | Site detail (guest) | Dashboard (guest) | Profile (guest) |
+|---|---|---|---|
+| <img src="docs/screenshots/guest-sites.png" width="220"> | <img src="docs/screenshots/guest-site-detail.png" width="220"> | <img src="docs/screenshots/guest-dashboard.png" width="220"> | <img src="docs/screenshots/guest-profile.png" width="220"> |
+
+| Create account | Log in | Profile | Dashboard |
+|---|---|---|---|
+| <img src="docs/screenshots/signup.png" width="220"> | <img src="docs/screenshots/login.png" width="220"> | <img src="docs/screenshots/profile.png" width="220"> | <img src="docs/screenshots/dashboard.png" width="220"> |
+
+| Sites | Site detail | New site (validation) | Report issue (validation) |
+|---|---|---|---|
+| <img src="docs/screenshots/sites.png" width="220"> | <img src="docs/screenshots/site-detail.png" width="220"> | <img src="docs/screenshots/site-form.png" width="220"> | <img src="docs/screenshots/report-issue.png" width="220"> |
+
+| Conditions | 7-day forecast | Offline: report waiting to send |  |
+|---|---|---|---|
+| <img src="docs/screenshots/conditions.png" width="220"> | <img src="docs/screenshots/forecast.png" width="220"> | <img src="docs/screenshots/offline-queued.png" width="220"> |  |
