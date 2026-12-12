@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum SiteStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum IssueStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+
+  sites  Site[]
+  issues Issue[]
+}
+
+model Site {
+  id        Int        @id @default(autoincrement())
+  name      String
+  address   String?
+  city      String?
+  status    SiteStatus @default(ACTIVE)
+  // Optional coordinates; the mobile app uses them to load live weather for the site.
+  latitude  Float?
+  longitude Float?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @default(now()) @updatedAt
+
+  ownerId Int
+  owner   User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  issues  Issue[]
+
+  @@index([city])
+  @@index([status])
+}
+
+model Issue {
+  id          Int         @id @default(autoincrement())
+  title       String
+  description String?
+  severity    Severity    @default(LOW)
+  status      IssueStatus @default(OPEN)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @default(now()) @updatedAt
+
+  siteId   Int
+  site     Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  authorId Int
+  author   User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([siteId])
+}
